@@ -1,69 +1,51 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ToolGrid } from "@/components/ToolGrid";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <section className="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6 sm:pt-14">
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-moss px-3 py-1 text-xs font-semibold tracking-wide text-teal-dark">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+            Privat · 100% di browser
+          </span>
+          <h1 className="mt-4 font-display text-4xl leading-[1.15] tracking-tight text-ink sm:text-5xl">
+            Olah PDF, gambar, dan ZIP tanpa mengunggah file.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            Gabung, pisah, kompres PDF, ubah dimensi gambar sekaligus hapus EXIF, hingga kemas ulang ZIP. Semua berjalan di memori perangkatmu.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/tools/gabung-pdf"
+              className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-dark"
+            >
+              Mulai Olah PDF
+            </Link>
+            <Link
+              href="/tools/kompres-gambar"
+              className="rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-teal hover:text-teal-dark"
+            >
+              Kompres Gambar
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-10 grid gap-3 sm:grid-cols-3">
+          {[
+            ["Tidak pernah diunggah", "Semua berkas dibaca dan diolah lokal di tab browser ini."],
+            ["Tanpa akun & kuota", "Tidak ada login, watermark paksaan, atau batas harian."],
+            ["Siap di-host sendiri", "Deploy dari GitHub ke Vercel tanpa database atau secret."],
+          ].map(([title, body]) => (
+            <div key={title} className="rounded-2xl border border-line bg-card/85 px-4 py-3.5">
+              <p className="text-sm font-semibold text-ink">{title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+      <ToolGrid />
+    </main>
   );
 }

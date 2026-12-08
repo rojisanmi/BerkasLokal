@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# copied from pdfjs-dist on prebuild
+/public/pdf.worker.min.mjs
+
+# .cursor
+.cursor/plans/
